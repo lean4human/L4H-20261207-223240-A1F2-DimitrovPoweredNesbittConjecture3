@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The admissible corner is n = 2 and k = 1. The antecedents exclude n = 0 or 1 and k = 0.",
+      "clause": "domain",
+      "conclusion": "The displayed inequality must hold for every admissible pair of indices.",
+      "definitions": "The integer argument is the input to the three arithmetic functions and k is a natural exponent after restricting the source domain.",
+      "dependencies": "The bound literals and quantifiers are over Lean naturals. The subsequent cast of n is only used in the real lower bound.",
+      "hypotheses": "Both bounds are inclusive. They are the only antecedents in the frozen proposition.",
+      "nonvacuity": "The antecedents are simultaneously satisfied by n = 2 and k = 1 and hold for arbitrarily large indices.",
+      "quantifiers": "The paper reads “For every integers k ≥ 1 and n ≥ 2, we have”. The two universal quantifiers commute and the restriction to naturals is equivalent at these lower bounds.",
+      "scope_and_credit": "This is S. I. Dimitrov’s whole Conjecture 3 in §2, PDF page 4, of arXiv:2606.12484v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nat.totient 2 = 1. The paper's φ(1) = 1 convention lies outside the conjecture's n-domain.",
+      "clause": "totient",
+      "conclusion": "The natural count is cast to the reals and its kth power supplies x.",
+      "definitions": "Section 1 says “The Euler totient function is denoted by φ(n) and represents the number of integers up to n that are relatively prime to n. It satisfies” and gives \\varphi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}-1)\\,,\\hskip 20.00003pt\\varphi(1)=1\\,.. Mathlib's Nat.totient is the Euler coprime count.",
+      "dependencies": "The target uses Mathlib's Nat.totient and Nat-to-Real coercion. Nat.totient_pos applies under 2 ≤ n.",
+      "hypotheses": "Every admissible n is positive. The original prime-power product counts the coprime residue classes.",
+      "nonvacuity": "Nat.totient is positive for positive n. Its natural power contributes positive values to the denominators that use x.",
+      "quantifiers": "The same arbitrary n from Conjecture 3 enters the totient for every k.",
+      "scope_and_credit": "The function is the one introduced in §1, PDF page 1, of Dimitrov’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the only factor is 2^0(2 + 1) = 3. For n = 1 the empty product gives the paper's convention, outside this claim.",
+      "clause": "dedekind-psi",
+      "conclusion": "The exact finite product is computed in ℕ and cast to ℝ before the power used in y.",
+      "definitions": "Section 1 says “We also consider the Dedekind psi function, defined multiplicatively by” and gives \\psi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}+1)\\,,\\hskip 20.00003pt\\psi(1)=1.. Lean reads the multiplicity through n.factorization p.",
+      "dependencies": "Membership in Nat.primeFactors forces primality and divisibility. Positivity of each valuation follows from Nat.Prime.factorization_pos_of_dvd for n ≠ 0.",
+      "hypotheses": "Since n ≥ 2 and each product index is prime and divides n, its valuation is at least one. Natural subtraction computes the intended exponent.",
+      "nonvacuity": "Every product factor is positive, so the real power y is positive at every admissible input.",
+      "quantifiers": "The product is formed for the arbitrary input n over each distinct prime divisor once.",
+      "scope_and_credit": "The prime-power formula is Dimitrov’s §1 definition on PDF page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the divisor set is {1, 2}, so c = 3. The convention σ(1) = 1 lies outside the claim.",
+      "clause": "divisor-sum",
+      "conclusion": "ArithmeticFunction.sigma 1 sums the first powers of divisors, giving the natural number cast to c.",
+      "definitions": "Section 1 reads “Finally, let σ(n) denote the sum-of-divisors function. Its explicit form is given by” and gives \\sigma(n)=\\prod_{i=1}^{k}\\frac{p_{i}^{a_{i}+1}-1}{p_{i}-1}\\,,\\hskip 20.00003pt\\sigma(1)=1\\,.. Expanding each geometric factor yields the sum of all positive divisors.",
+      "dependencies": "Mathlib's ArithmeticFunction.sigma_one_apply identifies this value with the sum over n.divisors.",
+      "hypotheses": "For n ≥ 2 the positive divisors form the finite set of natural divisors of n.",
+      "nonvacuity": "The divisor 1 contributes a positive summand, which yields a positive real power z.",
+      "quantifiers": "The independent exponent k does not enter the divisor sum itself. The sum is evaluated at every admissible n.",
+      "scope_and_credit": "The divisor-sum definition is Dimitrov’s §1 definition on PDF page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (n,k) = (2,1), the ratios sum to 1/6 + 3/4 + 3/4 = 5/3. The case k = 1 has the left side of Corollary 1.",
+      "clause": "powered-ratios",
+      "conclusion": "Each summand divides one powered function by the sum of the other two powered functions, exactly in the paper's displayed order.",
+      "definitions": "The three real powers are those of φ(n), ψ(n) and σ(n), in that order.",
+      "dependencies": "The powers are natural powers on real bases and addition and division are those of ℝ.",
+      "hypotheses": "The established positive arithmetic values give x, y and z positive under the frozen domain.",
+      "nonvacuity": "The three pair sums are strictly positive. Real division therefore uses a nonzero denominator in every summand.",
+      "quantifiers": "Every occurrence of a power in the three ratios uses the same k quantified in the paper.",
+      "scope_and_credit": "The left side is the display in Dimitrov’s Conjecture 3, PDF page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 and k = 1 the bound is 40/24 = 5/3. For every n ≥ 2 and k = 1 the bound simplifies to (3n²+3n+2)/(2n(n+1)), as in Corollary 1.",
+      "clause": "lower-bound",
+      "conclusion": "The numerator coefficient 4 belongs to (n+1)^(2k). The factor 2 multiplies the entire two-term denominator. The paper and Lean both compare with ≥.",
+      "definitions": "N is the real coercion of n, so the three bases N + 1, N ^ 2 - 1 and N - 1 use ordinary real arithmetic.",
+      "dependencies": "All scalar operations in the lower bound are real after casting n. The target depends only on its pinned Mathlib definitions.",
+      "hypotheses": "For n ≥ 2 the positive bases n + 1 and n² - 1 make the displayed denominator strictly positive.",
+      "nonvacuity": "The denominator is the positive real number 2 times a sum of two positive powers, so the displayed bound is defined throughout.",
+      "quantifiers": "The lower bound depends on the same two indices and has natural exponents 2k and k.",
+      "scope_and_credit": "Conjecture 3 asks for this inequality. Its display has no additional equality-classification clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "38cd467ffad71c8cf38c9f8275e9bcefb85b67075e5a37db9401d0e4e6348ca1",
+  "repository": "lean4human/L4H-20261207-223240-A1F2-DimitrovPoweredNesbittConjecture3",
+  "reviewer_operation": "site-review-ZoP5WwTy0H6lMme4YHsS9dQek_FxPqTEYQd2s-nsfzw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked arXiv:2606.12484v1 in both the PDF and HTML. The complete numbered request is the universal sentence “For every integers k ≥ 1 and n ≥ 2, we have” and its single inequality in §2, page 4. The exact display in the HTML TeX encoding is \\frac{\\varphi^{k}(n)}{\\psi^{k}(n)+\\sigma^{k}(n)}+\\frac{\\psi^{k}(n)}{\\varphi^{k}(n)+\\sigma^{k}(n)}+\\frac{\\sigma^{k}(n)}{\\varphi^{k}(n)+\\psi^{k}(n)}\\geq\\frac{4(n+1)^{2k}+(n^{2}-1)^{k}+(n-1)^{2k}}{2\\big((n+1)^{2k}+(n^{2}-1)^{k}\\big)}\\,. Section 1 supplies the three arithmetic functions. The frozen README states the same inequality via three powered variables and the frozen Lean binds each explicitly. The following remark concerns two values of k and introduces no further obligation. I checked positivity of each denominator, the inclusive corner and the algebraic reduction at k = 1.",
+  "source_digest": "2f8f083f28b33c61185f379909014d7a95dbce2b8978ec0c62acdac4f6499b20",
+  "target_id": "proposition"
+}
