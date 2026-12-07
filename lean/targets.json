@@ -24,6 +24,30 @@
           "value": "这个下界对任意允许的 n 和指数 k 统一约束三种算术函数幂与其两两和的比值。"
         }
       },
+      "review": {
+        "boundary_cases": "The inclusive corner n = 2, k = 1 has φ(2) = 1, ψ(2) = 3, σ(2) = 3 and both sides equal 5/3. For n ≥ 2, the bound at k = 1 simplifies to (3n²+3n+2)/(2n(n+1)), which independently identifies Corollary 1. The excluded n at most 1 and k = 0 have no obligations.",
+        "correspondence": {
+          "conclusion": "The three cyclic fractions of individual function powers have the same order, denominators and ≥ direction. The three-term numerator and two-term denominator match the PDF display.",
+          "correspondence": "Cast the three arithmetic values and n into ℝ. Substitute x = φ(n)^k, y = ψ(n)^k and z = σ(n)^k. After unfolding the let bindings the displayed expressions coincide term by term.",
+          "definitions": "Section 1 defines Euler’s φ, multiplicative Dedekind ψ, and the positive-divisor sum σ. The Lean components are Nat.totient n, the product over n.primeFactors with multiplicities from n.factorization, and ArithmeticFunction.sigma 1 n.",
+          "hypotheses": "The original asks for every integer k ≥ 1 and n ≥ 2. Both restrictions are inclusive and produce exactly the corresponding natural domains in Lean.",
+          "reviewer": "site-review-ZoP5WwTy0H6lMme4YHsS9dQek_FxPqTEYQd2s-nsfzw",
+          "scope": "The target covers the entire Part III Conjecture 3. Corollary 1 proves k = 1, while Remark 2 states k = 2 and k = 3 by the method of Theorem 2. The conjecture in this version covers all larger exponents too.",
+          "source_statement": "Dimitrov, arXiv:2606.12484v1, §2, PDF page 4. “For every integers k ≥ 1 and n ≥ 2, we have” The exact arXiv HTML formula in TeX encoding is \\frac{\\varphi^{k}(n)}{\\psi^{k}(n)+\\sigma^{k}(n)}+\\frac{\\psi^{k}(n)}{\\varphi^{k}(n)+\\sigma^{k}(n)}+\\frac{\\sigma^{k}(n)}{\\varphi^{k}(n)+\\psi^{k}(n)}\\geq\\frac{4(n+1)^{2k}+(n^{2}-1)^{k}+(n-1)^{2k}}{2\\big((n+1)^{2k}+(n^{2}-1)^{k}\\big)}\\,."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. It uses natural factorization, finite products, totient and first-power divisor sum, together with real coercions, arithmetic and natural exponentiation. The independent comparison uses the fixed arXiv version and frozen source and target bytes.",
+        "domains": "Both inputs are natural numbers under the same lower bounds as the source integers. Arithmetic function values are natural before casting. All operations in the displayed fractions, including both subtractions in the lower bound, occur in ℝ with natural exponents.",
+        "evidence": {
+          "audit_sha256": "0d3d13f269422ef7717a00f635c715f2c533af4a47a30fb1dea78c3a76869878",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38cd467ffad71c8cf38c9f8275e9bcefb85b67075e5a37db9401d0e4e6348ca1"
+        },
+        "nonvacuity": "The two lower bounds have explicit simultaneous witnesses and allow arbitrarily large indices. Positivity of φ, ψ and σ implies positivity of all three left denominators. On the right n + 1 and n² − 1 are positive, so its denominator is positive too.",
+        "preparer": "site-publication-f0c3f1978599ba7a624df5e061c09f3fbf9fcfaa",
+        "reviewer": "site-review-ZoP5WwTy0H6lMme4YHsS9dQek_FxPqTEYQd2s-nsfzw",
+        "source_sha256": "2f8f083f28b33c61185f379909014d7a95dbce2b8978ec0c62acdac4f6499b20",
+        "target_digest": "1bb87caf4e209663bca83271605b53d23476baa6e476913d052b1ed050ee0ddb"
+      },
       "source": {
         "authors": [
           "S. I. Dimitrov"
@@ -34,7 +58,7 @@
         "revision": "f0c3f1978599ba7a624df5e061c09f3fbf9fcfaa",
         "sha256": "2f8f083f28b33c61185f379909014d7a95dbce2b8978ec0c62acdac4f6499b20"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1bb87caf4e209663bca83271605b53d23476baa6e476913d052b1ed050ee0ddb"
     }
   }
