@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-223240-A1F2-DimitrovPoweredNesbittConjecture3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Set x = a^k, y = b^k, and z = c^k. Then x / (y + z) + y / (x + z) + z / (x + y) ≥ (4 · (n + 1)^(2 · k) + (n^2 - 1)^k + (n - 1)^(2 · k)) / (2 · ((n + 1)^(2 · k) + (n^2 - 1)^k)).",
+          "title": "Dimitrov’s Conjecture 3 on ratios of powered arithmetic functions to their pairwise sums",
+          "value": "The lower bound controls ratios of powered arithmetic functions to their pairwise sums uniformly in both the argument n and the exponent k."
+        },
+        "zh": {
+          "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = a^k、y = b^k、z = c^k。则 x / (y + z) + y / (x + z) + z / (x + y) ≥ (4 · (n + 1)^(2 · k) + (n^2 - 1)^k + (n - 1)^(2 · k)) / (2 · ((n + 1)^(2 · k) + (n^2 - 1)^k))。",
+          "title": "Dimitrov 关于三种算术函数幂与其两两和的比值的猜想 3",
+          "value": "这个下界对任意允许的 n 和指数 k 统一约束三种算术函数幂与其两两和的比值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Dimitrov"
+        ],
+        "locator": "arXiv:2606.12484v1, §2, Conjecture 3, PDF p. 4.",
+        "path": "README.md",
+        "prior_credit": "S. I. Dimitrov proposed Conjecture 3. Corollary 1 gives k = 1, and Remark 2 states k = 2 and k = 3. The public Lean project directed by Michael Mazur credits OpenAI Codex with the mathematical reduction, the Lean formalization and its verification. Its result covers every admissible n and k.",
+        "revision": "f0c3f1978599ba7a624df5e061c09f3fbf9fcfaa",
+        "sha256": "2f8f083f28b33c61185f379909014d7a95dbce2b8978ec0c62acdac4f6499b20"
+      },
+      "state": "preparing",
+      "target_digest": "1bb87caf4e209663bca83271605b53d23476baa6e476913d052b1ed050ee0ddb"
+    }
+  }
 }
