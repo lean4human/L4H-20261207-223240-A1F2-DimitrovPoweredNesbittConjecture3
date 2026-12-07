@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers n ≥ 2 and k ≥ 1",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "φ is Euler’s totient",
+      "id": "totient",
+      "lean_fragment": "let a : ℝ := Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ψ is Dedekind’s function ψ(n) = ∏_{p|n} p^(v_p(n) − 1)(p + 1) over distinct prime divisors p with v_p(n) the exponent of p in n",
+      "id": "dedekind-psi",
+      "lean_fragment": "let psi : ℕ := n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1))\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "σ is the sum of the positive divisors",
+      "id": "divisor-sum",
+      "lean_fragment": "let c : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set x = a^k, y = b^k, and z = c^k. Then x / (y + z) + y / (x + z) + z / (x + y)",
+      "id": "powered-ratios",
+      "lean_fragment": "let x : ℝ := a ^ k\n  let y : ℝ := b ^ k\n  let z : ℝ := c ^ k\n  x / (y + z) + y / (x + z) + z / (x + y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "≥ (4 · (n + 1)^(2 · k) + (n^2 - 1)^k + (n - 1)^(2 · k)) / (2 · ((n + 1)^(2 · k) + (n^2 - 1)^k))",
+      "id": "lower-bound",
+      "lean_fragment": "≥\n    (4 * (N + 1) ^ (2 * k) + (N ^ 2 - 1) ^ k + (N - 1) ^ (2 * k)) / (2 * ((N + 1) ^ (2 * k) + (N ^ 2 - 1) ^ k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0c3f1978599ba7a624df5e061c09f3fbf9fcfaa",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the inequality uniformly in the argument n and exponent k. Corollary 1 supplies k = 1, and Remark 2 states the cases k = 2 and k = 3.",
+      "credit": "S. I. Dimitrov proposed the full family in arXiv:2606.12484v1. The later public Lean project directed by Michael Mazur credits OpenAI Codex with the mathematical reduction, Lean formalization, and verification.",
+      "motivation": "The problem seeks an explicit lower bound for the sum of three ratios built from powers of the classical arithmetic functions φ, ψ, and σ.",
+      "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Set x = a^k, y = b^k, and z = c^k. Then x / (y + z) + y / (x + z) + z / (x + y) ≥ (4 · (n + 1)^(2 · k) + (n^2 - 1)^k + (n - 1)^(2 · k)) / (2 · ((n + 1)^(2 · k) + (n^2 - 1)^k)).",
+      "title": "Dimitrov’s Conjecture 3 on ratios of powered arithmetic functions to their pairwise sums"
+    },
+    "zh": {
+      "contribution": "Lean 题面覆盖所有允许的自变量 n 和指数 k。原论文推论 1 给出 k = 1，注 2 陈述 k = 2 和 k = 3。",
+      "credit": "S. I. Dimitrov 在 arXiv:2606.12484v1 中提出完整猜想。后续公开 Lean 项目由 Michael Mazur 指导，项目归属声明将数学归约、Lean 形式化和验证归功于 OpenAI Codex。",
+      "motivation": "原题为欧拉函数、戴德金函数和正因数和函数的幂所构成的三项比值之和寻找显式下界。",
+      "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = a^k、y = b^k、z = c^k。则 x / (y + z) + y / (x + z) + z / (x + y) ≥ (4 · (n + 1)^(2 · k) + (n^2 - 1)^k + (n - 1)^(2 · k)) / (2 · ((n + 1)^(2 · k) + (n^2 - 1)^k))。",
+      "title": "Dimitrov 关于三种算术函数幂与其两两和的比值的猜想 3"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-223240-A1F2-DimitrovPoweredNesbittConjecture3",
+  "review_scope": {
+    "boundary_cases": "The inclusive corner n = 2, k = 1 has φ(2) = 1, ψ(2) = 3, σ(2) = 3 and both sides equal 5/3. For n ≥ 2, the bound at k = 1 simplifies to (3n²+3n+2)/(2n(n+1)), which independently identifies Corollary 1. The excluded n at most 1 and k = 0 have no obligations.",
+    "correspondence": {
+      "conclusion": "The three cyclic fractions of individual function powers have the same order, denominators and ≥ direction. The three-term numerator and two-term denominator match the PDF display.",
+      "correspondence": "Cast the three arithmetic values and n into ℝ. Substitute x = φ(n)^k, y = ψ(n)^k and z = σ(n)^k. After unfolding the let bindings the displayed expressions coincide term by term.",
+      "definitions": "Section 1 defines Euler’s φ, multiplicative Dedekind ψ, and the positive-divisor sum σ. The Lean components are Nat.totient n, the product over n.primeFactors with multiplicities from n.factorization, and ArithmeticFunction.sigma 1 n.",
+      "hypotheses": "The original asks for every integer k ≥ 1 and n ≥ 2. Both restrictions are inclusive and produce exactly the corresponding natural domains in Lean.",
+      "reviewer": "site-review-ZoP5WwTy0H6lMme4YHsS9dQek_FxPqTEYQd2s-nsfzw",
+      "scope": "The target covers the entire Part III Conjecture 3. Corollary 1 proves k = 1, while Remark 2 states k = 2 and k = 3 by the method of Theorem 2. The conjecture in this version covers all larger exponents too.",
+      "source_statement": "Dimitrov, arXiv:2606.12484v1, §2, PDF page 4. “For every integers k ≥ 1 and n ≥ 2, we have” The exact arXiv HTML formula in TeX encoding is \\frac{\\varphi^{k}(n)}{\\psi^{k}(n)+\\sigma^{k}(n)}+\\frac{\\psi^{k}(n)}{\\varphi^{k}(n)+\\sigma^{k}(n)}+\\frac{\\sigma^{k}(n)}{\\varphi^{k}(n)+\\psi^{k}(n)}\\geq\\frac{4(n+1)^{2k}+(n^{2}-1)^{k}+(n-1)^{2k}}{2\\big((n+1)^{2k}+(n^{2}-1)^{k}\\big)}\\,."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. It uses natural factorization, finite products, totient and first-power divisor sum, together with real coercions, arithmetic and natural exponentiation. The independent comparison uses the fixed arXiv version and frozen source and target bytes.",
+    "domains": "Both inputs are natural numbers under the same lower bounds as the source integers. Arithmetic function values are natural before casting. All operations in the displayed fractions, including both subtractions in the lower bound, occur in ℝ with natural exponents.",
+    "nonvacuity": "The two lower bounds have explicit simultaneous witnesses and allow arbitrarily large indices. Positivity of φ, ψ and σ implies positivity of all three left denominators. On the right n + 1 and n² − 1 are positive, so its denominator is positive too.",
+    "preparer": "site-publication-f0c3f1978599ba7a624df5e061c09f3fbf9fcfaa",
+    "reviewer": "site-review-ZoP5WwTy0H6lMme4YHsS9dQek_FxPqTEYQd2s-nsfzw",
+    "source_sha256": "2f8f083f28b33c61185f379909014d7a95dbce2b8978ec0c62acdac4f6499b20",
+    "target_digest": "1bb87caf4e209663bca83271605b53d23476baa6e476913d052b1ed050ee0ddb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Dimitrov"
+    ],
+    "locator": "arXiv:2606.12484v1, §2, Conjecture 3, PDF p. 4.",
+    "path": "README.md",
+    "prior_credit": "S. I. Dimitrov proposed Conjecture 3. Corollary 1 gives k = 1, and Remark 2 states k = 2 and k = 3. The public Lean project directed by Michael Mazur credits OpenAI Codex with the mathematical reduction, the Lean formalization and its verification. Its result covers every admissible n and k.",
+    "revision": "f0c3f1978599ba7a624df5e061c09f3fbf9fcfaa",
+    "sha256": "2f8f083f28b33c61185f379909014d7a95dbce2b8978ec0c62acdac4f6499b20"
+  },
+  "source_digest": "2f8f083f28b33c61185f379909014d7a95dbce2b8978ec0c62acdac4f6499b20",
+  "sources": {
+    "README.md": {
+      "sha256": "2f8f083f28b33c61185f379909014d7a95dbce2b8978ec0c62acdac4f6499b20"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let psi : ℕ := n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1))\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  let x : ℝ := a ^ k\n  let y : ℝ := b ^ k\n  let z : ℝ := c ^ k\n  x / (y + z) + y / (x + z) + z / (x + y) ≥\n    (4 * (N + 1) ^ (2 * k) + (N ^ 2 - 1) ^ k + (N - 1) ^ (2 * k)) / (2 * ((N + 1) ^ (2 * k) + (N ^ 2 - 1) ^ k))\n)\n",
+    "state": "preparing",
+    "target_digest": "1bb87caf4e209663bca83271605b53d23476baa6e476913d052b1ed050ee0ddb"
+  },
+  "target_id": "proposition"
+}
